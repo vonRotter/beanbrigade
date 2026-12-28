@@ -13,7 +13,7 @@ import { ISLANDS, ORDER, BATTLE_COUNT, UPGRADES, POWER_MAX, ISLAND_POWER, battle
 import { BoardView } from './breach/view.js';
 import { BreachHud, esc } from './breach/ui.js';
 import { loadBreach, saveBreach, newRun } from './breach/save.js';
-import { bestFor, deploySpot } from './breach/auto.js';
+import { bestFor } from './breach/auto.js';
 import { THEMES } from './breach/models.js';
 
 // Bean Brigade: an Into the Breach-style tactics game on the solo island. Three toy bean mechs
@@ -752,7 +752,6 @@ export class BreachScene extends MiniGame {
     this.selMode = u.moved ? 'aim' : 'move';
     this.sfx('select');
     this.refresh();
-    const w = R.MECHS[u.type].weapon;
     if (u.moved || R.held(this.bs, u)) this.explainAim(u);
     this.tutEvent('select');
   }
