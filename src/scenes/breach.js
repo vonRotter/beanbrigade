@@ -7,6 +7,7 @@ import { markTutorial, tipsOn, wantsTutorial } from '../core/tutorial.js';
 import { addLights, skyTexture } from '../core/world.js';
 import { SONGS } from '../core/audio.js';
 import { PLAYER_COLORS } from '../core/palette.js';
+import { animalOf } from '../core/animals.js';
 import './breach/strings.js';
 import * as R from './breach/rules.js';
 import { ISLANDS, ORDER, BATTLE_COUNT, UPGRADES, POWER_MAX, ISLAND_POWER, battlePower } from './breach/levels.js';
@@ -182,9 +183,9 @@ export class BreachScene extends MiniGame {
     const p = this.player;
     const ci = p?.colorIndex ?? 0;
     return [
-      { color: p?.color ?? PLAYER_COLORS[0].hex, hat: p?.hat ?? 1 },
-      { color: PLAYER_COLORS[(ci + 2) % 6].hex, hat: 2 },
-      { color: PLAYER_COLORS[(ci + 4) % 6].hex, hat: 3 },
+      { color: p?.color ?? PLAYER_COLORS[0].hex, hat: p?.hat ?? 1, animal: p?.animal },
+      { color: PLAYER_COLORS[(ci + 2) % 6].hex, hat: 2, animal: animalOf(null, ci + 2) },
+      { color: PLAYER_COLORS[(ci + 4) % 6].hex, hat: 3, animal: animalOf(null, ci + 4) },
     ];
   }
 

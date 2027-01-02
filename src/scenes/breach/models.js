@@ -50,7 +50,7 @@ function eyes(g, y, z, spread = 0.13, r = 0.085, angry = true) {
 // ---------- mechs ----------
 
 /**
- * A toy mech: chunky body on two stubby legs, a glass dome with a bean pilot (pilot: { color, hat })
+ * A toy mech: chunky body on two stubby legs, a glass dome with a bean pilot (pilot: { color, hat, animal })
  * and the weapon of its type. The group stands at its feet and faces +z.
  * userData: { body, legs, pilot (Character), spin (propeller), arm }
  */
@@ -79,7 +79,7 @@ export function makeMech(type, def, pilot) {
   // a round "headlight" badge on the chest
   body.add(mesh(geo.cyl(0.08, 0.08, 0.03, 12), tr, 0, 0.5, 0.26, false).rotateX(Math.PI / 2));
   // the glass dome and its pilot
-  const p = new Character(pilot.color, { hat: pilot.hat ?? 0 });
+  const p = new Character(pilot.color, { hat: pilot.hat ?? 0, animal: pilot.animal });
   p.group.scale.setScalar(0.36);
   p.group.position.set(0, 0.62, 0.02);
   body.add(p.group);
